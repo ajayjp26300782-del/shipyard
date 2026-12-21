@@ -3,6 +3,24 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
 
+// app/products/[id]/page.tsx
+import type { Metadata } from "next";
+
+export function generateMetadata({
+  params,
+}: {
+  params: { id: string };
+}): Metadata {
+  const product = getProduct(params.id);
+  if (!product) return { title: "Product not found | ShipYard" };
+
+  return {
+    title: `${product.name} | ShipYard`,
+    description: product.tagline,
+  };
+}
+// ...inside the component, below the product details:
+// <Reviews productId={product.id} />
 // Pre-build one static page per product at build time.
 export function generateStaticParams() {
   return products.map((product) => ({ id: product.id }));
