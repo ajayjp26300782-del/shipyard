@@ -11,14 +11,16 @@ A product catalog built with Next.js (App Router) and TypeScript. It has a respo
 
 ## Performance
 
-Lighthouse 13.9.1, **Mobile** (412×823 emulation, simulated slow-4G / 4x CPU throttling), Performance category, run against the production static export served under `/shipyard/`. Three runs per page, all identical in score:
+Lighthouse 13.9.1, **Mobile** (412×823 emulation, simulated slow-4G / 4x CPU throttling), Performance category, run against the **live site** on GitHub Pages. Three runs per page:
 
-| Page | Score | FCP | LCP | TBT | CLS | Speed Index |
+| Page | Score (3 runs) | FCP | LCP | TBT | CLS | Speed Index |
 | --- | --- | --- | --- | --- | --- | --- |
-| Catalog (`/`) | **100** | 0.9 s | 1.2 s | 80 ms | 0 | 0.9–1.8 s |
-| Product (`/products/wave-runner/`) | **100** | 0.8 s | 0.9–1.0 s | 80 ms | 0 | 0.8 s |
+| Catalog (`/shipyard/`) | **100, 100, 100** | 0.9-1.0 s | 1.0 s | 80 ms | 0 | 0.9-1.0 s |
+| Product (`/shipyard/products/wave-runner/`) | **100, 100, 98** | 0.9-1.1 s | 1.0-1.2 s | 80-150 ms | 0 | 0.9-1.4 s |
 
-![Lighthouse mobile report](docs/lighthouse-mobile-home.png)
+Lighthouse report for the live catalog page (mobile):
+
+![Lighthouse mobile report, live site](docs/lighthouse-mobile-live.png)
 
 What keeps it fast:
 
