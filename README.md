@@ -11,14 +11,16 @@ A product catalog built with Next.js (App Router) and TypeScript. It has a respo
 
 ## Performance
 
-Lighthouse 13.9.1, **Mobile** (412×823 emulation, simulated slow-4G / 4x CPU throttling), Performance category, run against the production static export served under `/shipyard/`. Three runs per page, all identical in score:
+Lighthouse 13.9.1, **Mobile** (412×823 emulation, simulated slow-4G / 4x CPU throttling), Performance category, run against the **live site** on GitHub Pages. Three runs per page:
 
-| Page | Score | FCP | LCP | TBT | CLS | Speed Index |
+| Page | Score (3 runs) | FCP | LCP | TBT | CLS | Speed Index |
 | --- | --- | --- | --- | --- | --- | --- |
-| Catalog (`/`) | **100** | 0.9 s | 1.2 s | 80 ms | 0 | 0.9–1.8 s |
-| Product (`/products/wave-runner/`) | **100** | 0.8 s | 0.9–1.0 s | 80 ms | 0 | 0.8 s |
+| Catalog (`/shipyard/`) | **100, 100, 100** | 0.9-1.0 s | 1.0 s | 80 ms | 0 | 0.9-1.0 s |
+| Product (`/shipyard/products/wave-runner/`) | **100, 100, 98** | 0.9-1.1 s | 1.0-1.2 s | 80-150 ms | 0 | 0.9-1.4 s |
 
-![Lighthouse mobile report](docs/lighthouse-mobile-home.png)
+Lighthouse report for the live catalog page (mobile):
+
+![Lighthouse mobile report, live site](docs/lighthouse-mobile-live.png)
 
 What keeps it fast:
 
@@ -35,6 +37,20 @@ mkdir -p site && cp -r out site/shipyard   # mirror the Pages URL prefix
 npx serve site -l 3000                      # http://localhost:3000/shipyard/
 npx lighthouse http://localhost:3000/shipyard/ --only-categories=performance --form-factor=mobile
 ```
+
+## Where each requirement lives
+
+| Requirement | Implementation |
+| --- | --- |
+| Product grid + dynamic detail pages | [`app/page.tsx`](app/page.tsx), [`app/products/[id]/page.tsx`](app/products/%5Bid%5D/page.tsx) with `generateStaticParams` |
+| `next/image` with dimensions | `width`/`height` on every image: [`ProductCard.tsx`](app/components/ProductCard.tsx) (460×345) and the detail hero (720×540) |
+| Main image loaded eagerly | `preload` on the detail hero image (the LCP element) and on the first 4 catalog cards. `preload` is the Next.js 16 replacement for the deprecated `priority` prop, with the same behavior |
+| Lazy-loaded component | [`LazyRelatedProducts.tsx`](app/components/LazyRelatedProducts.tsx) loads [`RelatedProducts.tsx`](app/components/RelatedProducts.tsx) with `next/dynamic` (`ssr: false`), so it is a separate chunk fetched after the main content |
+| Loading state | [`app/loading.tsx`](app/loading.tsx) |
+| Error state | [`app/error.tsx`](app/error.tsx) (error boundary with a retry button) |
+| Not-found state | [`app/not-found.tsx`](app/not-found.tsx). Unknown ids such as [/shipyard/products/nope/](https://ajayjp26300782-del.github.io/shipyard/products/nope/) return HTTP 404 and show this page |
+
+Note: on a static export the loading and error states rarely appear, because pages are pre-rendered. They are in place for client-side navigation and runtime failures.
 
 ## Run locally
 
