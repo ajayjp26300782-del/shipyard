@@ -1,3 +1,4 @@
+// One catalog card: product image, name and price, linking to its detail page.
 import Image from "next/image";
 import Link from "next/link";
 import { imageSrc, type Product } from "../data/products";

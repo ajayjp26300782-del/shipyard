@@ -1,3 +1,4 @@
+// Next.js config: static export for GitHub Pages (basePath, trailingSlash, unoptimized images).
 import type { NextConfig } from "next";
 
 // GitHub Pages serves project sites from /<repo-name>/, so production builds
