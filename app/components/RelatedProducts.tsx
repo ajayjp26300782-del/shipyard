@@ -1,3 +1,4 @@
+// Related products for the detail page: other items from the same category.
 import ProductCard from "./ProductCard";
 import { products } from "../data/products";
 

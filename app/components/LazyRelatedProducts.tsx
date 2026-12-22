@@ -1,3 +1,4 @@
+// Client wrapper that lazy-loads RelatedProducts as its own JS chunk (next/dynamic).
 "use client";
 
 import dynamic from "next/dynamic";
