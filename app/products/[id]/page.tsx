@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import LazyRelatedProducts from "../../components/LazyRelatedProducts";
 import { getProduct, imageSrc, products } from "../../data/products";
 
 // app/products/[id]/page.tsx
@@ -21,8 +22,6 @@ export async function generateMetadata({
     description: product.tagline,
   };
 }
-// ...inside the component, below the product details:
-// <Reviews productId={product.id} />
 // Pre-build one static page per product at build time.
 export function generateStaticParams() {
   return products.map((product) => ({ id: product.id }));
@@ -72,6 +71,8 @@ export default async function ProductPage({
           </ul>
         </div>
       </article>
+
+      <LazyRelatedProducts productId={product.id} category={product.category} />
     </main>
   );
 }

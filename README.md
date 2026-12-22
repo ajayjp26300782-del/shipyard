@@ -38,6 +38,20 @@ npx serve site -l 3000                      # http://localhost:3000/shipyard/
 npx lighthouse http://localhost:3000/shipyard/ --only-categories=performance --form-factor=mobile
 ```
 
+## Where each requirement lives
+
+| Requirement | Implementation |
+| --- | --- |
+| Product grid + dynamic detail pages | [`app/page.tsx`](app/page.tsx), [`app/products/[id]/page.tsx`](app/products/%5Bid%5D/page.tsx) with `generateStaticParams` |
+| `next/image` with dimensions | `width`/`height` on every image: [`ProductCard.tsx`](app/components/ProductCard.tsx) (460×345) and the detail hero (720×540) |
+| Main image loaded eagerly | `preload` on the detail hero image (the LCP element) and on the first 4 catalog cards. `preload` is the Next.js 16 replacement for the deprecated `priority` prop, with the same behavior |
+| Lazy-loaded component | [`LazyRelatedProducts.tsx`](app/components/LazyRelatedProducts.tsx) loads [`RelatedProducts.tsx`](app/components/RelatedProducts.tsx) with `next/dynamic` (`ssr: false`), so it is a separate chunk fetched after the main content |
+| Loading state | [`app/loading.tsx`](app/loading.tsx) |
+| Error state | [`app/error.tsx`](app/error.tsx) (error boundary with a retry button) |
+| Not-found state | [`app/not-found.tsx`](app/not-found.tsx). Unknown ids such as [/shipyard/products/nope/](https://ajayjp26300782-del.github.io/shipyard/products/nope/) return HTTP 404 and show this page |
+
+Note: on a static export the loading and error states rarely appear, because pages are pre-rendered. They are in place for client-side navigation and runtime failures.
+
 ## Run locally
 
 ```bash
