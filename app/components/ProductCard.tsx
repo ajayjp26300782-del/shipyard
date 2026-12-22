@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Product } from "../data/products";
+import { imageSrc, type Product } from "../data/products";
 
 export default function ProductCard({
   product,
@@ -13,7 +13,7 @@ export default function ProductCard({
     <Link href={`/products/${product.id}`} className="card">
       <div className="card-art">
         <Image
-          src={product.image}
+          src={imageSrc(product)}
           alt={product.name}
           width={460}
           height={345}

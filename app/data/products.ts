@@ -140,3 +140,9 @@ export const products: Product[] = [
 export function getProduct(id: string): Product | undefined {
   return products.find((p) => p.id === id);
 }
+
+// next/image does not add basePath to unoptimized (static export) images,
+// so prefix it ourselves. Empty in dev, "/shipyard" on GitHub Pages.
+export function imageSrc(product: Product): string {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${product.image}`;
+}

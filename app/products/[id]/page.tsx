@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProduct, products } from "../../data/products";
+import { getProduct, imageSrc, products } from "../../data/products";
 
 // app/products/[id]/page.tsx
 import type { Metadata } from "next";
@@ -50,7 +50,7 @@ export default async function ProductPage({
       <article className="detail">
         <div className="detail-art" style={{ background: product.accent }}>
           <Image
-            src={product.image}
+            src={imageSrc(product)}
             alt={product.name}
             width={720}
             height={540}
