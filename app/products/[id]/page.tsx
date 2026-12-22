@@ -1,4 +1,5 @@
 // app/products/[id]/page.tsx
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
@@ -6,12 +7,13 @@ import { getProduct, products } from "../../data/products";
 // app/products/[id]/page.tsx
 import type { Metadata } from "next";
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { id: string };
-}): Metadata {
-  const product = getProduct(params.id);
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProduct(id);
   if (!product) return { title: "Product not found | ShipYard" };
 
   return {
@@ -26,8 +28,13 @@ export function generateStaticParams() {
   return products.map((product) => ({ id: product.id }));
 }
 
-export default function ProductPage({ params }: { params: { id: string } }) {
-  const product = getProduct(params.id);
+export default async function ProductPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const product = getProduct(id);
 
   // If the id in the URL matches no product, show the 404 page.
   if (!product) {
@@ -42,7 +49,13 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
       <article className="detail">
         <div className="detail-art" style={{ background: product.accent }}>
-          <span className="detail-emoji">{product.emoji}</span>
+          <Image
+            src={product.image}
+            alt={product.name}
+            width={720}
+            height={540}
+            preload // load this one eagerly: it is the Largest Contentful Paint
+          />
         </div>
         <div className="detail-body">
           <span className="card-category">{product.category}</span>

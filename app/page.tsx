@@ -34,8 +34,8 @@ export default function HomePage() {
           gap: "1.5rem",
         }}
       >
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
+        {products.map((product, i) => (
+          <ProductCard key={product.id} product={product} preload={i < 4} />
         ))}
       </section>
     </main>
