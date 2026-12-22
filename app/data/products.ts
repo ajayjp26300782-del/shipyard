@@ -1,4 +1,4 @@
-// app/data/products.ts
+// Product data for the whole shop, the Product type, and the getProduct / imageSrc helpers.
 
 // The shape of one product. Everything in the app is typed against this.
 export interface Product {

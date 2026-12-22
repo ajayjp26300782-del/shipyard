@@ -1,4 +1,4 @@
-// app/products/[id]/page.tsx
+// Product detail page: one statically generated page per product id.
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";

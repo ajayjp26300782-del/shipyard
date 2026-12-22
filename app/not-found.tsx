@@ -1,3 +1,4 @@
+// 404 page, shown for unknown routes and product ids that don't exist.
 import Link from "next/link";
 
 export default function NotFound() {
